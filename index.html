@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AwaazMap | Your Voice, Your City</title>
+<style>
+:root{--navy:#10243a;--blue:#1769aa;--teal:#12a89d;--bg:#f3f7fb;--ink:#172b40;--muted:#63758a;--line:#dce6ef}
+*{box-sizing:border-box}body{margin:0;font-family:Arial, sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(120deg,#10243a,#1769aa);color:white;padding:22px max(5%,calc((100% - 1120px)/2));display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.brand{font-size:25px;font-weight:800;letter-spacing:.3px}.brand span{color:#5de0d2}header p{margin:5px 0 0;color:#d9eafa;font-size:13px}
+.wrap{max-width:1120px;margin:28px auto;padding:0 18px}.hero{background:white;border:1px solid var(--line);border-radius:18px;padding:26px;display:grid;grid-template-columns:1.4fr .8fr;gap:20px;align-items:center;box-shadow:0 8px 28px #183b5810}
+h1{font-size:30px;margin:0 0 10px;color:var(--navy)}.hero p{color:var(--muted);line-height:1.55;margin:0}.hero-mark{background:#e8f7f6;border-radius:16px;padding:22px;text-align:center;color:#087f79;font-size:45px}.hero-mark small{display:block;font-size:13px;font-weight:bold;margin-top:8px}
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;margin-top:20px}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 5px 20px #183b5808}
+h2{font-size:19px;margin:0 0 17px;color:var(--navy)}label{display:block;font-size:13px;font-weight:700;margin:14px 0 7px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #cbd8e4;border-radius:9px;font:inherit;background:white;color:var(--ink)}
+textarea{min-height:100px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{border:0;border-radius:9px;padding:12px 16px;font-weight:700;cursor:pointer;background:var(--blue);color:white}
+button:hover{filter:brightness(.95)}.secondary{background:#e8f1f8;color:#174c78}.voice{background:#e6f7f5;color:#087f79;margin-top:8px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.hint{font-size:12px;color:var(--muted);line-height:1.5}
+.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:15px}.stat{background:#f1f6fa;padding:13px;border-radius:11px}.stat b{display:block;font-size:23px;color:var(--blue)}.stat span{font-size:11px;color:var(--muted)}
+.ticket{border:1px solid var(--line);padding:13px;border-radius:10px;margin-top:10px}.ticket strong{color:var(--blue)}.ticket p{margin:7px 0;color:var(--muted);font-size:13px}.pill{display:inline-block;background:#fff2d9;color:#8a5a00;border-radius:20px;padding:4px 9px;font-size:11px;font-weight:bold}
+.empty{color:var(--muted);font-size:13px;padding:14px;background:#f7fafc;border-radius:9px}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
+@media(max-width:760px){.hero,.grid{grid-template-columns:1fr}.hero-mark{display:none}.row{grid-template-columns:1fr}.wrap{margin:18px auto}}
+</style></head>
+<body>
+<header><div><div class="brand">Awaaz<span>Map</span></div><p>Your voice. Your city. Better public services.</p></div><div style="font-size:13px">Civic Issue Reporting Platform</div></header>
+<main class="wrap">
+<section class="hero"><div><h1>Make your neighbourhood heard.</h1><p>Report public infrastructure problems in your language. Submit an issue, receive a tracking ID and follow its progress.</p></div><div class="hero-mark">📍<small>Every voice matters</small></div></section>
+<section class="grid">
+<div class="panel">
+<h2>📢 Report a civic issue</h2>
+<form id="reportForm">
+<label for="language">Choose your language</label><select id="language"><option value="en-IN">English</option><option value="hi-IN">हिन्दी (Hindi)</option><option value="kn-IN">ಕನ್ನಡ (Kannada)</option></select>
+<label for="description">Describe the problem</label><textarea id="description" required placeholder="Example: Garbage has not been collected near the bus stop for three days."></textarea>
+<button type="button" class="voice" id="voiceBtn">🎙 Speak your complaint</button>
+<div class="hint" id="voiceHint">Voice input uses your browser's speech recognition, if supported. You can always type instead.</div>
+<div class="row"><div><label for="category">Issue category</label><select id="category"><option>Garbage</option><option>Road damage</option><option>Water supply</option><option>Streetlight</option><option>Drainage</option><option>Other</option></select></div>
+<div><label for="location">Location / landmark</label><input id="location" required placeholder="Area, street or landmark"></div></div>
+<label for="reporter">Name (optional)</label><input id="reporter" placeholder="Your name">
+<div class="actions"><button type="submit">Submit complaint</button><button class="secondary" type="reset">Clear</button></div>
+<p class="hint">Demo prototype: reports are saved in this browser only. Do not enter sensitive personal information.</p>
+</form>
+<div id="success" aria-live="polite"></div>
+</div>
+<div class="panel">
+<h2>🔎 Track a complaint</h2><label for="trackId">Enter your complaint ID</label><input id="trackId" placeholder="Example: AWM-123456">
+<div class="actions"><button id="trackBtn">Track status</button></div><div id="trackResult"></div>
+<hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
+<h2>📊 Community dashboard</h2><div class="statrow"><div class="stat"><b id="total">0</b><span>Total reports</span></div><div class="stat"><b id="pending">0</b><span>Pending</span></div><div class="stat"><b id="resolved">0</b><span>Resolved</span></div></div>
+<div id="reports"><div class="empty">No reports yet. Submit the first community issue.</div></div>
+</div></section></main>
+<footer>AwaazMap — A civic-tech concept for accessible public infrastructure reporting.</footer>
+<script>
+const KEY='awaazmap_reports_v1';
+const getReports=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}};
+const saveReports=x=>localStorage.setItem(KEY,JSON.stringify(x));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function render(){const a=getReports();document.getElementById('total').textContent=a.length;document.getElementById('pending').textContent=a.filter(x=>x.status!=='Resolved').length;document.getElementById('resolved').textContent=a.filter(x=>x.status==='Resolved').length;
+const box=document.getElementById('reports');box.innerHTML=a.length?a.slice().reverse().map(x=>`<div class="ticket"><strong>${esc(x.id)}</strong> <span class="pill">${esc(x.status)}</span><p><b>${esc(x.category)}</b> · ${esc(x.location)}</p><p>${esc(x.description)}</p><p>Reported: ${esc(x.date)}</p></div>`).join(''):'<div class="empty">No reports yet. Submit the first community issue.</div>'}
+document.getElementById('reportForm').addEventListener('submit',e=>{e.preventDefault();const description=document.getElementById('description').value.trim(),location=document.getElementById('location').value.trim();if(!description||!location)return;const id='AWM-'+Math.floor(100000+Math.random()*900000);const item={id,description,location,category:document.getElementById('category').value,reporter:document.getElementById('reporter').value.trim(),status:'Pending',date:new Date().toLocaleString()};const a=getReports();a.push(item);saveReports(a);document.getElementById('success').innerHTML=`<div class="ticket"><b>Complaint submitted successfully!</b><p>Your tracking ID: <strong>${id}</strong></p><p>Save this ID to check your complaint status.</p></div>`;e.target.reset();render()});
+document.getElementById('trackBtn').addEventListener('click',()=>{const id=document.getElementById('trackId').value.trim().toUpperCase();const x=getReports().find(r=>r.id===id);document.getElementById('trackResult').innerHTML=x?`<div class="ticket"><strong>${esc(x.id)}</strong><p>${esc(x.category)} · ${esc(x.location)}</p><p>Status: <span class="pill">${esc(x.status)}</span></p><p>${esc(x.description)}</p></div>`:'<div class="empty">No complaint found. Check the ID and try again.</div>'});
+document.getElementById('voiceBtn').addEventListener('click',()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){document.getElementById('voiceHint').textContent='Voice recognition is not available in this browser. Please type your complaint.';return}const rec=new SR();rec.lang=document.getElementById('language').value;rec.interimResults=false;rec.onstart=()=>document.getElementById('voiceHint').textContent='Listening… speak now.';rec.onresult=e=>{document.getElementById('description').value=e.results[0][0].transcript;document.getElementById('voiceHint').textContent='Voice captured. You can edit the text before submitting.'};rec.onerror=()=>document.getElementById('voiceHint').textContent='Could not capture voice. Please allow microphone access or type your complaint.';rec.onend=()=>{};rec.start()});
+render();
+</script></body></html>
